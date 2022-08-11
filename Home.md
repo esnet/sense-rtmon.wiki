@@ -38,3 +38,6 @@ Welcome to the sense-rtmon wiki!
 # Cloud Running
 - Pushgateway, Script Exporter, and Prometheus, Nginx and Grafana are all under cloud stack right now. To start just run ./start.sh under cloud directory.
 - Grafana ports 3000:3000 needed see https://github.com/esnet/sense-rtmon/issues/18#issue-1332438911
+
+# Exporter Details:
+## Nginx
