@@ -41,3 +41,4 @@ Welcome to the sense-rtmon wiki!
 
 # Exporter Details:
 - ### Nginx
+- ### chrome://net-internals/#hsts
