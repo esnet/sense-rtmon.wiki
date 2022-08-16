@@ -16,7 +16,8 @@ Welcome to the sense-rtmon wiki!
 - `./start.sh` script parses using `fill_start.py` the configuration file and fills in `./dynamic_start.sh` and run it. 
 - It gives the user to choose which container to start and It composes all the containers in the end.
 - It dynamically generates a push script file for each exporter inside `crontabs` sub directory based on user inputs.
-
+### Cleaning
+- `clean.sh` cleans up the metrics on pushgateway sent from this specific host. `erase_pushgateway.py` cleans the data by deleting the exact URLs that are present on pushgateway site. Node and SNMP are easier to delete since they both only have one URL. ARP is complicated and explained in ARP section.
 
 # Cloud
 ### Cloud Installation
