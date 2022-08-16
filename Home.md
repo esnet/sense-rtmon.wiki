@@ -6,12 +6,12 @@ Welcome to the sense-rtmon wiki!
 - Under both `Cloud` and `Site` Stacks, there're `fill*.py` files that read in the configuration files and dynamically writes install and start scripts. This is hidden from the users under `start.sh` and `install.sh`.
 
 # Site
-## Installation
+### Installation
 - `Site` installs SNMP exporter from Github. SNMP has many dependencies when generating `snmp.yml` file. Make sure GO is up to date and gcc is installed properly. 
 - Install also makes script files that curl the local port metrics to pushgateway server on the `Cloud` stack. For example, Node exporter runs on 9100. Script generated from install script will look like this `curl -s ${MYIP}:9100/metrics | curl --data-binary @- $pushgateway_server/metrics/job/node-exporter/instance/$MYIP`. Instance indicates where the data coming from. This URL can be customized. 
 - ARP and SNMP are similar but more complicated with intermediate storage files.
 - The new scripts are added to the current crontab with a cycle of 15s. Every 15s the result of the curl is pushed to pushgateway.
-## Running
+### Running
 - `./start.sh` script parses using `fill_start.py` the configuration file and fills in `./dynamic_start.sh` and run it. 
 - It gives the user to choose which container to start and It composes all the containers in the end.
 - It dynamically generates a push script file for each exporter inside `crontabs` sub directory based on user inputs.
@@ -20,7 +20,7 @@ Welcome to the sense-rtmon wiki!
 ### Cloud Installation
 - Installs Grafana and Nginx. It allows user to encrypt Grafana to HTTPS using Nginx Reverse Proxy.
 - Script Exporter is pull from Github.
-## Cloud Running
+### Cloud Running
 - Pushgateway, Script Exporter, and Prometheus, Nginx and Grafana are all under cloud stack right now. To start just run ./start.sh under cloud directory.
 - Grafana ports 3000:3000 needed see https://github.com/esnet/sense-rtmon/issues/18#issue-1332438911
  
