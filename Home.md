@@ -3,6 +3,7 @@ Welcome to the sense-rtmon wiki!
 - The `*.yml` files in the root directory handles configuration for both cloud and site stacks. `ifName` and  `vlan` together under Hosts and switchData are the unique identifier of each flow. 
 - The `scrapeInterval` and `scrapeDuration` do not change the rate. Every scrape is by default 15s and currently no configuration can change that. This is only applicable to `Site` stack since no pulling and pushing allowed in the system.
 - `communityString` under `switchData` is unique to each network element and should be kept as a secret not shown on Github.
+- Under both `Cloud` and `Site` Stacks, there're `fill*.py` files that read in the configuration files and dynamically writes install and start scripts. 
 
 # Site Installation
 - `Site` installs SNMP exporter from Github. SNMP has many dependencies when generating `snmp.yml` file. Make sure GO is up to date and gcc is installed properly. 
@@ -38,7 +39,7 @@ Welcome to the sense-rtmon wiki!
 # Cloud Running
 - Pushgateway, Script Exporter, and Prometheus, Nginx and Grafana are all under cloud stack right now. To start just run ./start.sh under cloud directory.
 - Grafana ports 3000:3000 needed see https://github.com/esnet/sense-rtmon/issues/18#issue-1332438911
-
+ 
 # Exporter Details:
 - ### Nginx
    - Running as a container that enables HTTPS. Certificates and DNS from the host are required.
@@ -48,8 +49,14 @@ Welcome to the sense-rtmon wiki!
    - Many browser auto reroute to HTTPS. If you have ports that are still on HTTP it's hard to access due to the redirecting. Go to the website and find `Delete domain security policies` to remove auto direct.
 - ### TCP Exporter
    - Currently not functional and in development. It's similar to ARP and can send data to pushgateway with easy fixes (take less than 30 mins). However, the design might need to change.
-
-
-### Dashboard Diagram Generation: 
+- ### Script Exporter
+   - Script Exporter enables layer2 debugging. Under `examples` directory, the `config.yaml` tells the script exporter which script to run. `args.sh` and `multiDef.sh` are used for single and double switches. Anything more than 2 switches are not implemented yet.
+   - These files are configed by `fill_config.py` date is from configuration files.
+   - `*.sh` files send `echo` and `Promethues` database stores the data. The dashboard is looking for what is sent. Every changes made here need to be made in the Layer 2 dashboard templates as well. 
+   - e.g. `echo "host1_arp_on{host=\"${host1}\"} 1"` host1_arp_on is stored in prometheus, 1 represents on and 0 is off. 
+   - The format is string followed by a number. If a string is included Prometheus database can't take the data in the whole script will fail and no data goes through.
+ 
+# Dashboard Diagram Generation: 
 mermaid.live is used to draw diagram. The website has a good live drawing board for instant feedbacks.
 - `Future`: Local/Global Ports Unique Flow IDs
+
