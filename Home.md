@@ -41,4 +41,15 @@ Welcome to the sense-rtmon wiki!
 
 # Exporter Details:
 - ### Nginx
+   - Running as a container that enables HTTPS. Certificates and DNS from the host are required.
+   - In the `stack.yml` file Nginx needs to match the ports of other applications and ports access from. E.g. access 443 to 3000. If we want pushgateway and promethues to be HTTPS we need to open two additional ports (I might be wrong there might be other work arounds, I tried using location / but CSS didn't apply to pushgateway).
+   - ***The path to certificates right now needs be manually changed***
 - ### chrome://net-internals/#hsts
+   - Many browser auto reroute to HTTPS. If you have ports that are still on HTTP it's hard to access due to the redirecting. Go to the website and find `Delete domain security policies` to remove auto direct.
+- ### TCP Exporter
+   - Currently not functional and in development. It's similar to ARP and can send data to pushgateway with easy fixes (take less than 30 mins). However, the design might need to change.
+
+
+### Dashboard Diagram Generation: 
+mermaid.live is used to draw diagram. The website has a good live drawing board for instant feedbacks.
+- `Future`: Local/Global Ports Unique Flow IDs
