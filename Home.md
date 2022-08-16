@@ -5,6 +5,7 @@ Welcome to the sense-rtmon wiki!
 - `communityString` under `switchData` is unique to each network element and should be kept as a secret not shown on Github.
 - Under both `Cloud` and `Site` Stacks, there're `fill*.py` files that read in the configuration files and dynamically writes install and start scripts. This is hidden from the users under `start.sh` and `install.sh`.
 
+
 # Site
 ### Installation
 - `Site` installs SNMP exporter from Github. SNMP has many dependencies when generating `snmp.yml` file. Make sure GO is up to date and gcc is installed properly. 
@@ -16,6 +17,7 @@ Welcome to the sense-rtmon wiki!
 - It gives the user to choose which container to start and It composes all the containers in the end.
 - It dynamically generates a push script file for each exporter inside `crontabs` sub directory based on user inputs.
 
+
 # Cloud
 ### Cloud Installation
 - Installs Grafana and Nginx. It allows user to encrypt Grafana to HTTPS using Nginx Reverse Proxy.
@@ -24,6 +26,7 @@ Welcome to the sense-rtmon wiki!
 - Pushgateway, Script Exporter, and Prometheus, Nginx and Grafana are all under cloud stack right now. To start just run ./start.sh under cloud directory.
 - Grafana ports 3000:3000 needed see https://github.com/esnet/sense-rtmon/issues/18#issue-1332438911
  
+
 # Exporter Details:
 - ### Nginx
    - Running as a container that enables HTTPS. Certificates and DNS from the host are required.
