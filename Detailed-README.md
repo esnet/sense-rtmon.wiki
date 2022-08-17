@@ -47,6 +47,7 @@
    - ***The path to certificates right now needs be manually changed***
    - Remove HTTPS auto redirecting on Chrome: `chrome://net-internals/#hsts`
    - Many browser auto reroute to HTTPS. If we have ports that are still on HTTP it's hard to access due to the redirecting. Go to the website and find `Delete domain security policies` to remove auto direct.
+   - Inside the container `/etc/nginx/conf.d/` is where configuration files are stored. 
 
 - ### Script Exporter
    - Script Exporter enables layer2 debugging. Under `examples` directory, the `config.yaml` tells the script exporter which script to run. `args.sh` and `multiDef.sh` are used for single and double switches. Anything more than 2 switches are not implemented yet.
