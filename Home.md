@@ -1,4 +1,5 @@
 Welcome to the sense-rtmon wiki!
+
 # Configuration
 - The `*.yml` files in the `config` directory handles configuration for both cloud and site stacks. `ifName` and  `vlan` together under Hosts and switchData are the unique identifier of each flow. (currently only `ifName` is the identifier).
 - The `scrapeInterval` and `scrapeDuration` do not change the rate. Every scrape is by default 15s and currently no configuration can change that. This is only applicable to `Site` stack since no pulling allowed in the system.
@@ -50,7 +51,7 @@ Welcome to the sense-rtmon wiki!
    - Many browser auto reroute to HTTPS. If we have ports that are still on HTTP it's hard to access due to the redirecting. Go to the website and find `Delete domain security policies` to remove auto direct.
 
 - ### TCP Exporter
-   - Currently not functional and in development. It's similar to ARP and can send data to pushgateway with easy fixes (take less than 30 mins). However, the design might need to change.
+   - Currently not functional and in development. It's similar to ARP and can send data to pushgateway with easy fixes in `overwrite_json_exporter_tcp.py` (take less than 1 hour). However, the design might need to change.
 
 - ### Script Exporter
    - Script Exporter enables layer2 debugging. Under `examples` directory, the `config.yaml` tells the script exporter which script to run. `args.sh` and `multiDef.sh` are used for single and double switches. Anything more than 2 switches are not implemented yet.
