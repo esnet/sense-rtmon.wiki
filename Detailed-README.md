@@ -48,15 +48,22 @@
    - Remove HTTPS auto redirecting on Chrome: `chrome://net-internals/#hsts`
    - Many browser auto reroute to HTTPS. If we have ports that are still on HTTP it's hard to access due to the redirecting. Go to the website and find `Delete domain security policies` to remove auto direct.
 
-- ### TCP Exporter
-   - Currently not functional and in development. It's similar to ARP and can send data to pushgateway with easy fixes in `overwrite_json_exporter_tcp.py` (take less than 1 hour). However, the design might need to change.
-
 - ### Script Exporter
    - Script Exporter enables layer2 debugging. Under `examples` directory, the `config.yaml` tells the script exporter which script to run. `args.sh` and `multiDef.sh` are used for single and double switches. Anything more than 2 switches are not implemented yet.
    - These files are configed by `fill_config.py` date is from configuration files.
    - `*.sh` files send `echo` and `Promethues` database stores the data. The dashboard is looking for what is sent. Every changes made here need to be made in the Layer 2 dashboard templates as well. 
    - e.g. `echo "host1_arp_on{host=\"${host1}\"} 1"` host1_arp_on is stored in prometheus, 1 represents on and 0 is off. 
    - The format is string followed by a number. If a string is included Prometheus database can't take the data in the whole script will fail and no data goes through.
+
+- ### Grafana
+   - `dashboard` directory has `dynamic.py` that generates two dashboards. One contains SNMP and Node exporter data and the other contains SNMP and ARP exporter data. The diagram and Prometheus queries are dynamically built based on the config file given.
+   - If SNMP exporter is not running on either hosts, `dynamic.py` will fail to generate any dashboard.
+   - `dynamic.py` runs `curl` to find the corresponding `ifIndex` based the `ifName` given in the config file. The `ifIndex` is used the queries.
+
+- ### Prometheus
+   - `prometheus.yml` stores the configuration for Prometheus.
+   - It targets port 9090 pushgateway, 9091 Prometheus (itself), 9496 Scrape Exporter for both single and double switch (multi/default).
+   - `prometheus.yml` is updated by config file when installed and started. The only moving part is the IP address. To add more script exporter scripts follow the current syntax.
 
 - ### SNMP 
    - SNMP access the switch and MIB though this line:
@@ -75,15 +82,8 @@
    - Put together. aroOut.json is updated every 15s. If there is discrepancy between the it and prev.json, ARP container deletes all current URLs from delete.json files and push new URLs from arpOut.json.
    - ping_status and prev_ping_status work in a similar fashion. The host pings the other host and stores the result and send it to pushgateway. If the two files are different, delete everything on pushgateway and resend the URLs and ping status.
 
-- ### Grafana
-   - `dashboard` directory has `dynamic.py` that generates two dashboards. One contains SNMP and Node exporter data and the other contains SNMP and ARP exporter data. The diagram and Prometheus queries are dynamically built based on the config file given.
-   - If SNMP exporter is not running on either hosts, `dynamic.py` will fail to generate any dashboard.
-   - `dynamic.py` runs `curl` to find the corresponding `ifIndex` based the `ifName` given in the config file. The `ifIndex` is used the queries.
-
-- ### Prometheus
-   - `prometheus.yml` stores the configuration for Prometheus.
-   - It targets port 9090 pushgateway, 9091 Prometheus (itself), 9496 Scrape Exporter for both single and double switch (multi/default).
-   - `prometheus.yml` is updated by config file when installed and started. The only moving part is the IP address. To add more script exporter scripts follow the current syntax.
+- ### TCP Exporter
+   - Currently not functional and in development. It's similar to ARP and can send data to pushgateway with easy fixes in `overwrite_json_exporter_tcp.py` (take less than 1 hour). However, the design might need to change.
 
 
 # Others: 
