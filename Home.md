@@ -1,5 +1,3 @@
-Welcome to the sense-rtmon wiki!
-
 # Configuration
 - The `*.yml` files in the `config` directory handles configuration for both cloud and site stacks. `ifName` and  `vlan` together under Hosts and switchData are the unique identifier of each flow. (currently only `ifName` is the identifier).
 - The `scrapeInterval` and `scrapeDuration` do not change the rate. Every scrape is by default 15s and currently no configuration can change that. This is only applicable to `Site` stack since no pulling allowed in the system.
