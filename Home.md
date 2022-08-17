@@ -86,7 +86,13 @@ Welcome to the sense-rtmon wiki!
    - It targets port 9090 pushgateway, 9091 Prometheus (itself), 9496 Scrape Exporter for both single and double switch (multi/default).
    - `prometheus.yml` is updated by config file when installed and started. The only moving part is the IP address. To add more script exporter scripts follow the current syntax.
 
-# Dashboard Diagram Generation: 
-mermaid.live is used to draw diagram. The website has a good live drawing board for instant feedbacks.
-- `Future`: Local/Global Ports Unique Flow IDs
 
+# Others: 
+- ### Dashboard Diagram Generation: 
+   - mermaid.live is used to draw diagram. The website has a good live drawing board for instant feedbacks.
+   - `Future`: Local/Global Ports Unique Flow IDs
+
+- ### `fill*.py` files
+   - `fill*.py` under both `Cloud` and `Site` fill `dynamic_*.sh` and compose files for `ARP` and `TCP`, and `*.sh` files under `se_config` based on the configuration file given.
+   - It uses `re.sub` function replace lines in Docker Compose files and assign variables value in `sh` scripts. 
+   - Details on how `re.sub` works for future reference: https://stackoverflow.com/questions/20462834/python-using-str-replace-with-a-wildcard
