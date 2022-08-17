@@ -9,8 +9,8 @@
 
 # Site
 ### Installation
-- `Site` installs SNMP exporter from Github. SNMP has many dependencies when generating `snmp.yml` file. Make sure GO is up to date and gcc is installed properly. 
-- Install also makes script files that curl the local port metrics to pushgateway server on the `Cloud` stack. For example, Node exporter runs on 9100. Script generated from install script will look like this `curl -s ${MYIP}:9100/metrics | curl --data-binary @- $pushgateway_server/metrics/job/node-exporter/instance/$MYIP`. Instance indicates where the data coming from. This URL can be customized. 
+- `Site` installs SNMP exporter from Github. SNMP has many dependencies when generating `snmp.yml` file. Make sure `GO` is up to date and gcc is installed properly. 
+- Install & start also make helper script files that curl the local port metrics to pushgateway server on the `Cloud` stack. For example, Node exporter runs on 9100. Script generated from install script will look like this `curl -s ${MYIP}:9100/metrics | curl --data-binary @- $pushgateway_server/metrics/job/node-exporter/instance/$MYIP`. Instance indicates where the data coming from. This URL can be customized. 
 - ARP and SNMP are similar but more complicated with intermediate storage files.
 - The new scripts are added to the current crontab with a cycle of 15s. Every 15s the result of the curl is pushed to pushgateway.
 
@@ -95,3 +95,8 @@
    - `fill*.py` under both `Cloud` and `Site` fill `dynamic_*.sh` and compose files for `ARP` and `TCP`, and `*.sh` files under `se_config` based on the configuration file given.
    - It uses `re.sub` function replace lines in Docker Compose files and assign variables value in `sh` scripts. 
    - Details on how `re.sub` works for future reference: https://stackoverflow.com/questions/20462834/python-using-str-replace-with-a-wildcard
+
+- ### Cron jobs
+   - `crontab -e` shows all the cron jobs that are currently running.
+   - `Site` installs 3 new jobs `Node`, `SNMP`, and `ARP`. They are set * * * * * which is run every minute but with a loop it runs every 15s.
+   - If Node`, `SNMP`, and `ARP` related cron jobs are already setup, the install file will not install again. So make sure they're written in `crontab -e` correctly and the can only be deleted manually.
