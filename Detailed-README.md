@@ -60,6 +60,7 @@
    - `dashboard` directory has `dynamic.py` that generates two dashboards. One contains SNMP and Node exporter data and the other contains SNMP and ARP exporter data. The diagram and Prometheus queries are dynamically built based on the config file given.
    - If SNMP exporter is not running on either hosts, `dynamic.py` will fail to generate any dashboard.
    - `dynamic.py` runs `curl` to find the corresponding `ifIndex` based the `ifName` given in the config file. The `ifIndex` is used the queries.
+   - `fill_API.py` curls the API key when Grafana is started for the first time. If the domain name has changed the file also takes in two arguments username and password.
 
 - ### Prometheus
    - `prometheus.yml` stores the configuration for Prometheus.
