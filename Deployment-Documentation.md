@@ -103,6 +103,12 @@
    - It uses `re.sub` function replace lines in Docker Compose files and assign variables value in `sh` scripts. 
    - Details on how `re.sub` works for future reference: https://stackoverflow.com/questions/20462834/python-using-str-replace-with-a-wildcard
 
+- ### `site_functions.py` and `cloud_functions.py` 
+   - They store the functions that are used more than once in other `.py` files.
+   - `site_functions.py` only stores the functions that are used in `Site Stack` and vice versa.
+   - This practice makes the project more modular and avoiding repeated codes.
+   - Usage: `import site_functions`.  
+
 - ### Cron jobs
    - `crontab -e` shows all the cron jobs that are currently running.
    - `Site` installs 3 new jobs `Node`, `SNMP`, and `ARP`. They are set * * * * * which is run every minute but with a loop it runs every 15s.
