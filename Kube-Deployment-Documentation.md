@@ -11,14 +11,12 @@
 
 ### Installation
 - `Site` installs SNMP exporter from Github. SNMP has many dependencies when generating `snmp.yml` file, and all dependencies are installed inside the container.
-- 
-- ARP and SNMP are similar but more complicated with intermediate storage files.
-- The new scripts are added to the current crontab with a cycle of 15s. Every 15s the result of the curl is pushed to pushgateway.
 
 ### Running
 - `./run.sh` kick starts the `./dynamic_start.sh`. 
 - It dynamically generates a push script file for each exporter through and pushes through `crontab`.
-- All exporters push metrics by curling the local port metrics to pushgateway server on the `Cloud` stack. For example, Node exporter runs on 9100. Script generated from install script will look like this `curl -s ${MYIP}:9100/metrics | curl --data-binary @- $pushgateway_server/metrics/job/node-exporter/instance/$MYIP`. Instance indicates where the data coming from. This URL can be customized. 
+- All exporters push metrics by curling the local port metrics to pushgateway server on the `Cloud` stack. For example, Node exporter runs on 9100. Script generated from install script will look like this `curl -s ${MYIP}:9100/metrics | curl --data-binary @- $PUSHGATEWAY_SERVER/metrics/job/node-exporter/instance/$MYIP`. Instance indicates where the data coming from. This URL can be customized. 
+- ARP and SNMP are more complicated with intermediate storage files see down below.
 
 ### Cleaning
 - `docker compose down -v` or `docker rm <container_id>`
