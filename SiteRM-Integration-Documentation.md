@@ -113,3 +113,14 @@
    - `crontab -e` shows all the cron jobs that are currently running.
    - `Site` installs 3 new jobs `Node`, `SNMP`, and `ARP`. They are set * * * * * which is run every minute but with a loop it runs every 15s.
    - If Node`, `SNMP`, and `ARP` related cron jobs are already setup, the install file will not install again. So make sure they're written in `crontab -e` correctly and the can only be deleted manually.
+
+
+- ### SiteRM Integration
+   - To populate the SENSE-RTMON configuration files ```config.yml``` in ```config_cloud``` and ```config_site```, we utilize the SiteRM API to populate host and switch information per flow based on the SENSE Orchestrator information. 
+   - ```main.py``` is the central script to query SiteRM APIs to generate SENSE-RTMON config files.
+   - ```converter.py``` is the script which converts the raw manifest JSON to SENSE-RTMON config file
+   - ```nodePatch.py``` is the script which contains the logic to query SiteRM APIs to build ```manifest.json```
+
+An overview of the overall SENSE-O --> SENSE-RTMON architecture is shown here:
+![sense-o](https://github.com/esnet/sense-rtmon/assets/30813477/9ae1f1ea-95a2-4623-ac51-029b39039d1e)
+
